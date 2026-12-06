@@ -1,4 +1,13 @@
 {
+  "cleanupPeriodDays": 30,
+  "env": {
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_BUG_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "pnpm_config_store_dir": "/Users/suzuki/Library/pnpm/store"
+  },
   "permissions": {
     "allow": [
       "Read",
@@ -15,22 +24,6 @@
     ],
     "defaultMode": "auto"
   },
-  "autoMode": {
-    "allow": [
-      "$defaults",
-      "Removing git worktrees under /Users/suzuki/ghq/github.com/sunazukin/life-recoding/.claude/worktrees/ with `git worktree remove` / `git -C <repo> worktree remove <path>` (without --force), including a for loop over explicitly listed worktree names, is allowed. This is the routine cleanup done by the daily-cleanup-branches task / cleanup-branches skill after verifying each worktree is clean and merged.",
-      "Restarting the user's own life-recoding LaunchAgent with exactly `launchctl kickstart -k gui/501/com.sunazukin.life-recoding` is allowed. It rebuilds the web bundle and restarts the self-hosted API on port 3001 so a merged PR shows up; the user asked for Claude sessions to be able to do this after merges. Other launchctl operations (bootout, bootstrap, unload, other labels) are not covered."
-    ]
-  },
-  "env": {
-    "DISABLE_TELEMETRY": "1",
-    "DISABLE_ERROR_REPORTING": "1",
-    "DISABLE_BUG_COMMAND": "1",
-    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "pnpm_config_store_dir": "/Users/suzuki/Library/pnpm/store"
-  },
-  "cleanupPeriodDays": 30,
   "model": "claude-opus-5",
   "hooks": {
     "Notification": [
@@ -66,14 +59,22 @@
       }
     ]
   },
-  "effortLevel": "high",
-  "tui": "fullscreen",
-  "remoteControlAtStartup": false,
-  "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
   "language": "japanese",
   "sandbox": {
     "enabled": true,
+    "network": {
+      "allowUnixSockets": [
+        "/private/tmp/claude-501/tsx-501"
+      ]
+    },
+    "filesystem": {
+      "allowWrite": [
+        "~/Library/pnpm/store",
+        "/private/tmp/pnpm-dir-locks-501",
+        "/private/tmp/pnpm-store-operation-locks-501",
+        "/private/tmp/pnpm-verify-deps-install-locks-501"
+      ]
+    },
     "excludedCommands": [
       "gh *",
       "git fetch *",
@@ -83,18 +84,35 @@
       "git branch -d *",
       "curl *127.0.0.1:7001/*",
       "launchctl kickstart -k gui/501/com.sunazukin.life-recoding"
-    ],
-    "network": {
-      "allowUnixSockets": ["/private/tmp/claude-501/tsx-501"]
-    },
-    "filesystem": {
-      "allowWrite": [
-        "~/Library/pnpm/store",
-        "/private/tmp/pnpm-dir-locks-501",
-        "/private/tmp/pnpm-store-operation-locks-501",
-        "/private/tmp/pnpm-verify-deps-install-locks-501"
-      ]
-    }
+    ]
   },
-  "claudeMdExcludes": ["**/Downloads/**"]
+  "effortLevel": "high",
+  "tui": "fullscreen",
+  "claudeMdExcludes": [
+    "**/Downloads/**"
+  ],
+  "remoteControlAtStartup": false,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Removing git worktrees under /Users/suzuki/ghq/github.com/sunazukin/life-recoding/.claude/worktrees/ with `git worktree remove` / `git -C <repo> worktree remove <path>` (without --force), including a for loop over explicitly listed worktree names, is allowed. This is the routine cleanup done by the daily-cleanup-branches task / cleanup-branches skill after verifying each worktree is clean and merged.",
+      "Restarting the user's own life-recoding LaunchAgent with exactly `launchctl kickstart -k gui/501/com.sunazukin.life-recoding` is allowed. It rebuilds the web bundle and restarts the self-hosted API on port 3001 so a merged PR shows up; the user asked for Claude sessions to be able to do this after merges. Other launchctl operations (bootout, bootstrap, unload, other labels) are not covered."
+    ]
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    }
+  }
 }
