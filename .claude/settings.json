@@ -83,7 +83,8 @@
       "git worktree prune",
       "git branch -d *",
       "curl *127.0.0.1:7001/*",
-      "launchctl kickstart -k gui/501/com.sunazukin.life-recoding"
+      "launchctl kickstart -k gui/501/com.sunazukin.life-recoding",
+      "pnpm --dir *sunazukin/life-recoding db:backup"
     ]
   },
   "effortLevel": "high",
