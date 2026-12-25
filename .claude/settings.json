@@ -92,7 +92,7 @@
   "claudeMdExcludes": [
     "**/Downloads/**"
   ],
-  "remoteControlAtStartup": false,
+  "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
